@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admin Hackathon project</title>
+    <link rel="stylesheet" type="text/css"href="style.css">
+</head>
+<body>
+   <center>
+     <div class="container">
+        <form>
+            <h1><center> Login</center></h1>
+        <label>Username:</label>
+        <input type="text" name="uname" placeholder="Enter your Username"><br>
+        <label>Password:</label>
+        <input type="password"name="psw" placeholder="Enter your password">
+        <br>
+         <label>Select Role:</label>
+        <div class="role-options">
+        <input type="radio"name="role1" value="admin">ADMIN
+          <input type="radio"name="role2" value="student">STUDENT
+        <br>
+    </div>
+        <button type="submit">Login</button>
+        <p>New student?<a href="student-registration.html" style="display:inline-block">Register Here</a></p>
+       
+        </form>
+    </div>
+   </center>
+   <script>
+   document.querySelector('button[type="submit"]').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    if (document.querySelector('input[value="admin"]').checked) {
+        window.location.href = 'admin Dashboard.html';
+    } 
+    else if (document.querySelector('input[value="student"]').checked) {
+        window.location.href = 'student Dashboard.html';
+    }
+});
+           
+   </script>
+    
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .welcome {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .student-name {
+            font-size: 28px;
+            color: #2575fc;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .info-value {
+            color: #333;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="welcome">Welcome to Student Dashboard</div>
+            <div class="student-name" id="studentName">Tech Innovation Hackathon</div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="section">
+            <h2>Your Information</h2>
+            <div id="studentInfo">
+                <!-- Student info will be loaded here -->
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Team Details</h2>
+            <div id="teamInfo">
+                <!-- Team info will be loaded here -->
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Recent Updates</h2>
+            <div class="info-item">
+                <div class="info-label">Hackathon Status:</div>
+                <div class="info-value">Registered ✅</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Event Date:</div>
+                <div class="info-value">October-4-2025</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Project Submission:</div>
+                <div class="info-value">October-5-2025</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+  // Load student data when page opens
+  window.onload = function() {
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    if (students.length > 0) {
+     
+      let student = students[students.length - 1];
+
+      // Show student info
+      let studentInfoDiv = document.getElementById("studentInfo");
+      studentInfoDiv.innerHTML = `
+        <div class="info-item"><span class="info-label">Name:</span> <span class="info-value">${student.name || ""} ${student.surname || ""}</span></div>
+        <div class="info-item"><span class="info-label">Email:</span> <span class="info-value">${student.email || ""}</span></div>
+        <div class="info-item"><span class="info-label">Project Idea:</span> <span class="info-value">${student.idea || ""}</span></div>
+        <div class="info-item"><span class="info-label">Date Signed:</span> <span class="info-value">${student.date || ""}</span></div>
+      `;
+
+      // Show team info
+      let teamInfoDiv = document.getElementById("teamInfo");
+      teamInfoDiv.innerHTML = `
+        <div class="info-item"><span class="info-label">Team Name:</span> <span class="info-value">${student.teamname || "Not Provided"}</span></div>
+        <div class="info-item"><span class="info-label">Team Members:</span> <span class="info-value">${student.teammembers || "Not Provided"}</span></div>
+        <div class="info-item"><span class="info-label">Hackathon Experience:</span> <span class="info-value">${student.participated || "Not Provided"}</span></div>
+      `;
+    } else {
+      document.getElementById("studentInfo").innerHTML = "<p>No student data found.</p>";
+      document.getElementById("teamInfo").innerHTML = "<p>No team data found.</p>";
+    }
+  };
+
+  function logout() {
+    alert("You have logged out!");
+    window.location.href = "index.html"; // redirect to login/registration page
+  }
+</script>
+
+</body>
+</html>

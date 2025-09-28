@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+
+form {
+  width: 600px;
+  margin: 30px auto;
+  background: #f9f9f9;
+  padding: 20px 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 10px;
+  vertical-align: top;
+}
+
+td:first-child {
+  width: 220px;
+  font-weight: bold;
+  color: #333;
+  text-align: right;
+  padding-right: 15px;
+}
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+  resize:vertical;
+}
+input[type="radio"] {
+  margin-left: 10px;
+}
+input[type="submit"],
+input[type="reset"] {
+  background-color: #007BFF;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 10px 5px;
+  font-size: 14px;
+}
+
+input[type="submit"]:hover {
+  background-color: #0056b3;
+}
+</style>
+</head>
+<body>
+  <CENTER>
+    <h1>STUDENT REGISTRATION FORM</h1>
+<form id="registration-form">
+    <fieldset>
+      <legend>Student details</legend>
+      <table>
+        <tr>
+          <td><p>Name:</p></td>
+          <td><input type="text" name="firstname" placeholder="Enter your Name"></td>
+        </tr>
+        <tr>
+          <td><p>Surname:</p></td>
+          <td><input type="text"name="lastname" placeholder="Enter your LastName"></td>
+        </tr>
+        <tr>
+          <td><p>Mobile Number:</p></td>
+          <td><input type="number" name="mobile number"placeholder="Enter your Mobile Number"></td>
+        </tr>
+        <tr>
+          <td><p>Email:</p></td>
+          <td><input type="email"name="mail" placeholder="xyz@gmail.com"></td>
+        </tr>
+        <tr>
+          <td><p>Password:</p></td>
+          <td><input type="password" name="pwd" placeholder="Enter your Password"></td>
+        </tr>
+        <tr>
+          <td><p>Enter your College Details:</p></td>
+          <td><input type="text" name="Enter your college name"></td>
+           <tr>
+          <td><p>Select Year:</p></td>
+          <td><select>
+            <option>1st year</option>
+            <option>2nd year</option>
+            <option>3rd year</option>
+            <option>4th year</option>            
+          </select></td>
+        </tr>
+        <tr>
+          <td><p>Team Name:</p></td>
+          <td><input type="text" name="teamname" placeholder="Enter your Team Name"></td>
+        </tr>
+        <tr>
+          <td><p>No.of.Team Members:</p></td>
+          <td><input type="number" name="teammembers" min="1" max="6" placeholder="enter team members(1-6)"></td>
+        </tr>
+           <tr>
+          <td><p>Have you Participated in any Hackathons Before:</p></td>
+          <td><input type="radio" name="participated" value="yes">Yes<input type="radio"  name="participated"value="no">No</td>
+        </tr>
+         <tr>
+          <td><p>Briefly explain your Project Ideas or Area of interests:</p></td>
+          <td><textarea rows="5" cols="40"></textarea></td>
+        </tr>
+         <tr>
+          <td><p>Additional comments:</p></td>
+          <td><textarea rows="5" cols="40"></textarea></td>
+        </tr>
+         <tr>
+          <td><p>Date Signed:</p></td>
+          <td><input type="date" name="ds"></td>
+        </tr>
+       
+      </table>
+    </fieldset><br>
+   <br> <input type="submit" onclick="submit()">
+  </form>
+  </CENTER>
+<script>
+ 
+  document.getElementById('registration-form').addEventListener('submit', function(e) {
+  e.preventDefault(); // Prevent page reload
+
+  // Get all form values
+  const formData = {
+    name: document.querySelector('input[name="firstname"]').value,
+    surname: document.querySelector('input[name="lastname"]').value,
+    mobile: document.querySelector('input[name="mobile number"]').value,
+    email: document.querySelector('input[name="mail"]').value,
+    password: document.querySelector('input[name="pwd"]').value,
+    college: document.querySelector('input[name="Enter your college name"]').value,
+    year: document.querySelector('select').value,
+    teamname: document.querySelector('input[name="teamname"]').value,
+    teammembers: document.querySelector('input[name="teammembers"]').value,
+    participated: document.querySelector('input[name="participated"]:checked')?.value || "no",
+    idea: document.querySelectorAll('textarea')[0].value,
+    comments: document.querySelectorAll('textarea')[1].value,
+    date: document.querySelector('input[name="ds"]').value
+  };
+
+  // Retrieve existing data from localStorage or initialize empty array
+  let students = JSON.parse(localStorage.getItem('students')) || [];
+
+  // Add new form data to array
+  students.push(formData);
+
+  // Save updated array back to localStorage
+  localStorage.setItem('students', JSON.stringify(students));
+
+  alert("Registration Successful!");
+
+  // Reset the form
+  this.reset();
+});
+
+</script>
+</body>
+</html>
